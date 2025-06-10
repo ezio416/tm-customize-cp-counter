@@ -85,7 +85,7 @@ void AwaitGetMLObjs() {
         trace('Failed to find CPCountFrame');
         return;
     }
-    startnew(SetCPCounterProperties).WithRunContext(Meta::RunContext::AfterScripts);
+    Meta::StartWithRunContext(Meta::RunContext::AfterScripts, SetCPCounterProperties);
 }
 
 vec3 g_CamDir = vec3(1, 1, 1);
