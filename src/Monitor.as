@@ -15,6 +15,14 @@ void CMapLoop() {
             sleep(50);
             continue;
         }
+        auto editor = cast<CGameCtnEditorFree>(app.Editor);
+        if (editor !is null) {
+            auto pmt = cast<CSmEditorPluginMapType>(editor.PluginMapType);
+            if (pmt !is null && pmt.Mode !is null && pmt.Mode.ClientManiaAppUrl.Contains("RaceTest")) {
+                sleep(50);
+                continue;
+            }
+        }
         AwaitGetMLObjs();
         if (CPCountFrame is null) {
             failCount++;
