@@ -11,6 +11,10 @@ void CMapLoop() {
         CanAccessMLElements = false;
         while (net.ClientManiaAppPlayground is null) yield();
         mode = cast<CTrackManiaNetworkServerInfo>(net.ServerInfo).CurGameModeStr;
+        if (mode.Contains("Stunt")) {
+            sleep(50);
+            continue;
+        }
         AwaitGetMLObjs();
         if (CPCountFrame is null) {
             failCount++;
