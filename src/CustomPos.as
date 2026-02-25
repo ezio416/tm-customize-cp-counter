@@ -68,7 +68,7 @@ vec2 locatorNewWinPos;
 void DrawLocator() {
     if (!g_DrawLocator) return;
     vec2 mlPosOffset = vec2(0, 0);
-    auto winSize = vec2(250, 150) * Draw::GetHeight() / 1440.;
+    auto winSize = vec2(250, 150) * Display::GetHeight() / 1440.;
     locatorWinPos = (MLToScreen(S_CustomPos - mlPosOffset) - winSize / 2.0) / UI::GetScale();
     locatorWinPos.x = Math::Ceil(locatorWinPos.x);
     locatorWinPos.y = Math::Ceil(locatorWinPos.y);
@@ -112,7 +112,7 @@ void RenderEarly() {
 }
 
 vec2 GetScreen() {
-    return vec2(Draw::GetWidth(), Draw::GetHeight());
+    return Display::GetSize();
 }
 
 vec2 ScreenToML(vec2 screenPos) {
